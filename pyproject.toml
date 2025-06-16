@@ -1,0 +1,18 @@
+[project]
+name = "smarttexteval"
+version = "0.1.0"
+description = "Smart Text Eval"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "Django==5.2.3",
+    "huggingface_hub[hf_xet]",
+    "language_tool_python==2.9.4",
+    "pydantic==2.11.7",
+    "pytest==8.4.0",
+    "spacy==3.8.7",
+    "pyspellchecker==0.8.2",
+    "streamlit==1.45.1",
+    "transformers==4.52.4",
+    "torch"
+]
