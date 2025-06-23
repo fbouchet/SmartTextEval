@@ -137,6 +137,38 @@
         </button>
       </form>
     </div>
+  <div id="countdown-timer" style="
+  	position: absolute;
+  	top: 1rem;
+ 	right: 1rem;
+ 	font-size: 1.2rem;
+ 	font-weight: bold;
+ 	background: #fff3cd;
+  	color: #856404;
+  	border: 1px solid #ffeeba;
+  	border-radius: 5px;
+  	padding: 0.5rem 1rem;
+  	z-index: 1000;
+  ">
+  Temps restant : <span id="timer">10:00</span>
+</div>
+<div id="autosave-warning" style="
+  position: absolute;
+  top: 4rem;
+  right: 1rem;
+  font-size: 1rem;
+  font-weight: bold;
+  background: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeeba;
+  border-radius: 5px;
+  padding: 0.5rem 1rem;
+  display: none;
+  z-index: 1000;
+">
+  ⚠️ Sauvegarde automatique dans 10 secondes...
+</div>
+
     
   <div class="container">
     <h2>Correcteur de texte</h2>
@@ -396,6 +428,50 @@
     }
     return cookieValue;
   }
+
+const AUTO_SAVE_DURATION = 10 * 60; // temps à changer si nécessaire (en secondes)
+let remainingTime = AUTO_SAVE_DURATION;
+let alreadyAutoSaved = false;
+
+const timerDisplay = document.getElementById("timer");
+const warningBox = document.getElementById("autosave-warning");
+
+function formatTime(seconds) {
+  const min = Math.floor(seconds / 60).toString().padStart(2, '0');
+  const sec = (seconds % 60).toString().padStart(2, '0');
+  return `${min}:${sec}`;
+}
+
+function triggerAutoSave() {
+  if (alreadyAutoSaved) return;
+  alreadyAutoSaved = true;
+
+  // Optional: hide warning box if still visible
+  if (warningBox) warningBox.style.display = "none";
+
+  const saveBtn = document.getElementById("save-btn");
+  if (saveBtn) {
+    clearInterval(timerInterval); // stop timer to prevent double action
+    saveBtn.click();
+  }
+}
+
+// 💡 Update display immediately
+timerDisplay.textContent = formatTime(remainingTime);
+
+// ⏱ Start countdown
+const timerInterval = setInterval(() => {
+  remainingTime--;
+  timerDisplay.textContent = formatTime(remainingTime);
+
+  if (remainingTime === 10 && warningBox) {
+    warningBox.style.display = "block";
+  }
+
+  if (remainingTime <= 0) {
+    triggerAutoSave();
+  }
+}, 1000);
   </script>
 
 </body>
