@@ -253,7 +253,7 @@
           <input type="hidden" name="text" value="{{ result.corrected_text }}">
           <input type="hidden" name="list_position" value="{{ result.list_position }}">
           <input type="hidden" name="list_progression" value="{{ result.list_progression }}">
-          <button type="submit" id="save-btn" class="btn-save">Sauvegarder</button>
+          <button type="submit" id="btn-save-keystrokes" class="btn-save">Sauvegarder</button>
         </form>
       </div>
     {% endif %}
@@ -376,7 +376,9 @@
   }
 
     // 3) Quand on clique sur Sauvegarder, on envoie tout d’un coup
-    saveButton.addEventListener("click", function () {
+    saveButton.addEventListener("click", function (e) {
+       e.preventDefault();
+
       if (!EXERCISE_ID || isNaN(EXERCISE_ID)) {
         alert("Veuillez choisir un exercice avant de sauvegarder.");
         return;
@@ -408,8 +410,10 @@
         sessionStorage.removeItem("time_list");
         sessionStorage.removeItem("text_list");
         sessionStorage.removeItem("cursor_list");
+        document.getElementById("save-form").submit();
         saveButton.disabled = true;
         saveButton.textContent = "Enregistré ";
+        
       })
       .catch(err => console.error("Erreur enregistrement :", err));
     });
@@ -449,10 +453,9 @@ function triggerAutoSave() {
   // Optional: hide warning box if still visible
   if (warningBox) warningBox.style.display = "none";
 
-  const saveBtn = document.getElementById("save-btn");
-  if (saveBtn) {
+  if (saveButton) {
     clearInterval(timerInterval); // stop timer to prevent double action
-    saveBtn.click();
+    saveButton.click();
   }
 }
 
