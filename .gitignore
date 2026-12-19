@@ -1,1 +1,4 @@
 backend/LanguageTool-stable.zip
+
+# The development database is data, kept in ~/Nextcloud/data (see the dotfiles manifest)
+backend/myproject/db.sqlite3
